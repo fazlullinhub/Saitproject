@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Вход и Регистрация</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+        .container {
+            background: #fff;
+            padding: 20px 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+        }
+        input {
+            padding: 8px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .extra-buttons {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Вход в систему</h2>
+    <form id="login-form">
+        <label for="login">Логин:</label>
+        <input type="email" id="login-email" required />
+        <label for="login-password">Пароль:</label>
+        <input type="password" id="login-password" required />
+        <button type="submit">Продолжить</button>
+    </form>
+    
+    <button id="show-register">Регистрация</button>
+
+    <div id="register-section" style="display:none;">
+        <h2>Регистрация</h2>
+        <form id="register-form">
+            <label for="reg-username">Логин:</label>
+            <input type="text" id="reg-username" required />
+            <!-- <label for="reg-email">Email:</label> -->
+            <!-- mail" required /><input type="email" id="reg-e -->
+            <label for="reg-password">Пароль:</label>
+            <input type="password" id="reg-password" required />
+            <button type="submit">Зарегистрироваться</button>
+        </form>
+        <button id="back-to-login">Назад к входу</button>
+    </div>
+</div>
+
+<div class="buttons">
+    <button id="go-home">Вернуться на главную</button>
+</div>
+
+<script>
+    document.getElementById('show-register').addEventListener('click', () => {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('register-section').style.display = 'block';
+    });
+    document.getElementById('back-to-login').addEventListener('click', () => {
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('register-section').style.display = 'none';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-password').value;
+        alert(`Попытка войти: ${email}`);
+    });
+
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = document.getElementById('reg-username').value;
+        const email = document.getElementById('reg-email').value;
+        const pass = document.getElementById('reg-password').value;
+        alert(`Регистрация: ${username} (${email})`);
+    });
+
+    document.getElementById('go-home').addEventListener('click', () => {
+        window.location.href = '/'; 
+    });
+</script>
+
+</body>
+</html>

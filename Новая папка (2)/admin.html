@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Админка заявок</title>
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+  }
+  th {
+    background: #f4f4f4;
+  }
+</style>
+</head>
+<body>
+
+<h1>Все заявки</h1>
+
+<table id="applicationsTable">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>User ID</th>
+      <th>Текст заявки</th>
+      <th>Статус</th>
+      <th>Дата</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- заявки будут загружены сюда -->
+  </tbody>
+</table>
+
+<script>
+// Адрес API для получения всех заявок
+const apiGetApplications = "/api/applications/getAll";
+// Адрес API для обновления статуса
+const apiUpdateStatus = "/api/applications/updateStatus";
+
+// Функция для загрузки заявок
+async function loadApplications() {
+  try {
+    const response = await fetch(apiGetApplications);
+    const data = await response.json();
+    renderApplications(data);
+  } catch (error) {
+    alert('Ошибка при загрузке заявок: ' + error);
+  }
+}
+
+// Рендер таблицы
+function renderApplications(apps) {
+  const tbody = document.querySelector("#applicationsTable tbody");
+  tbody.innerHTML = ''; // очистить
+
+  apps.forEach(app => {
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td>${app.id}</td>
+      <td>${app.userId}</td>
+      <td>${app.text}</td>
+      <td>
+        <select data-id="${app.id}">
+          <option value="🟡 В обработке" ${app.status === '🟡 В обработке' ? 'selected' : ''}>🟡 В обработке</option>
+          <option value="🟢 Принята" ${app.status === '🟢 Принята' ? 'selected' : ''}>🟢 Принята</option>
+          <option value="🔴 Отклонена" ${app.status === '🔴 Отклонена' ? 'selected' : ''}>🔴 Отклонена</option>
+        </select>
+      </td>
+      <td>${app.date}</td>
+    `;
+
+    // Обработчик изменения статуса
+    const select = tr.querySelector('select');
+    select.addEventListener('change', () => {
+      updateStatus(app.id, select.value);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+// Обновление статуса заявки
+async function updateStatus(id, newStatus) {
+  try {
+    const response = await fetch(apiUpdateStatus, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, status: newStatus })
+    });
+    const result = await response.json();
+
+    if (result.success) {
+      alert(`Статус заявки #${id} обновлён`);
+    } else {
+      alert('Ошибка обновления статуса');
+    }
+  } catch (error) {
+    alert('Ошибка при обновлении: ' + error);
+  }
+}
+
+// При загрузке страницы
+window.onload = loadApplications;
+</script>
+
+</body>
+</html>
